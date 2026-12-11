@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>CleanHref</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+        <div><h1>CleanHref</h1><span class="sub">Spotless URL &amp; Batch Cleaner</span></div>
+      </div>
+      <div class="row" style="gap:4px">
+        <span class="pill tabular" id="savedStat">0 stripped</span>
+        <button class="btn btn-ghost" id="resetStatBtn" title="Reset stripped counter" style="padding:3px 6px;font-size:11px">Reset</button>
+      </div>
+    </header>
+
+    <section class="card col">
+      <div class="row">
+        <span class="section-label" style="margin:0">Spotless Canonical URL</span>
+        <div class="row" style="gap:4px">
+          <span class="pill muted tabular" id="diffPill" style="display:none"></span>
+          <button class="btn btn-ghost" id="useTabBtn" style="padding:2px 8px;font-size:11px">Use Active Tab</button>
+        </div>
+      </div>
+      <input class="input" id="urlInp" placeholder="Paste or inspect any URL..." style="font-size:11.5px;padding:6px 10px">
+      <div class="url-box" id="cleanBox">Loading...</div>
+      <div class="row-wrap" id="removedPills"></div>
+      <label class="row" style="justify-content:flex-start;gap:6px;font-size:11.5px;color:var(--muted);cursor:pointer">
+        <input type="checkbox" id="stripVariantChk">
+        <span>Strip Amazon variant params (<code>th=1</code>, <code>psc=1</code>)</span>
+      </label>
+      <div class="row">
+        <button class="btn btn-primary" id="copyUrlBtn" style="flex:1">Copy Clean URL</button>
+        <button class="btn" id="copyMdBtn">Copy MD</button>
+      </div>
+    </section>
+
+    <section class="card col">
+      <div class="row">
+        <span class="section-label" style="margin:0">Custom Strip Params</span>
+        <button class="btn btn-ghost" id="batchToggleBtn" style="padding:2px 8px;font-size:11px">Batch Cleaner ▾</button>
+      </div>
+      <div class="row" style="gap:6px">
+        <input class="input" id="customParamInp" placeholder="e.g. source, aff_id, tracking" style="font-size:11.5px;padding:6px 9px">
+        <button class="btn" id="saveCustomBtn" style="padding:6px 10px">Save</button>
+      </div>
+      <div id="batchBox" class="col" style="display:none;margin-top:4px">
+        <textarea class="input" id="batchInp" rows="3" placeholder="Paste multiple URLs (one per line)..." style="font-size:11px;resize:vertical"></textarea>
+        <button class="btn btn-primary" id="batchCleanBtn" style="padding:7px 10px">Clean All &amp; Copy</button>
+      </div>
+    </section>
+
+    <button class="btn" id="copyAllBtn">Copy All Open Tabs as Clean Markdown</button>
+    <footer class="footer"><span>Right-click any link → Copy Clean Link</span><span>100% Local</span></footer>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
