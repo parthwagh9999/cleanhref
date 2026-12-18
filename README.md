@@ -6,6 +6,16 @@
 
 ![CleanHref Preview](docs/preview.png)
 
+## What It Can Do (Screenshots)
+
+| 1. Active Tab Sanitizer | 2. Canonical Amazon & Custom URL Clean |
+| :---: | :---: |
+| ![1. Active Tab Sanitizer](docs/01-overview.png)<br>_Auto-strips utm_*, fbclid, and gclid trackers from the current URL._ | ![2. Canonical Amazon & Custom URL Clean](docs/02-action.png)<br>_Shortens referral clutter while preserving functional params like ?size=M._ |
+
+| 3. Clean Markdown & All-Tab Copy | 4. Stats Reset & Guardrails |
+| :---: | :---: |
+| ![3. Clean Markdown & All-Tab Copy](docs/03-controls.png)<br>_Copy sanitized plain URLs or formatted [title](url) Markdown links._ | ![4. Stats Reset & Guardrails](docs/04-result.png)<br>_Tracks trackers stripped locally with a 1-click Reset Stats control._ |
+
 ## Overview
 Strip tracking parameters (utm_*, fbclid, gclid, si) and copy spotless URLs, Markdown, or batch-cleaned links in one click. Built using `Toolbar Action Popup, Background Service Worker` with `chrome.storage.local` persistence and zero external dependencies.
 
@@ -56,6 +66,10 @@ background.js
 manifest.json
 docs/
   preview.png
+  01-overview.png
+  02-action.png
+  03-controls.png
+  04-result.png
 icons/
   icon128.png
   icon16.png
